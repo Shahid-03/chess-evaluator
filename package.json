@@ -1,0 +1,27 @@
+{
+  "name": "chess-evaluator",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node prepare.js && vite",
+    "build": "node prepare.js && vite build --base=./",
+    "smoke": "node smoke.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "description": "Private, in-browser chess analysis and move review",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@lichess-org/chessground": "^10.1.1",
+    "chess.js": "^1.4.0",
+    "lucide": "^1.96.0",
+    "stockfish": "^19.0.2",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "type": "module"
+}

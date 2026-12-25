@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Chess Evaluator · Chess analysis</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <strong
+          ><svg width="33" height="36" viewBox="0 0 33 36" fill="currentColor">
+            <path
+              d="M2 31 8 20h11l-3-5-7 2-5-4L19 1v6c9 2 12 12 12 24H20l-2-5H12l-2 5z"
+            />
+            <circle cx="15" cy="11" r="1.6" fill="#141719" /></svg
+          >Chess Evaluator</strong
+        ><button id="reset"><i data-lucide="plus"></i>New board</button
+        ><button class="primary" id="load">
+          <i data-lucide="import"></i>Import<span> game</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="left">
+        <div class="strip">
+          <div id="top"></div>
+          <button id="flip" title="Flip board (F)">
+            <i data-lucide="arrow-down-up"></i></button
+          ><button id="share" title="Copy position link">
+            <i data-lucide="link-2"></i>
+          </button>
+        </div>
+        <div class="play">
+          <div id="bar"><div id="fill"></div></div>
+          <div id="surface">
+            <div id="board"></div>
+            <div id="badge"></div>
+          </div>
+        </div>
+        <div class="strip">
+          <div id="bottom"></div>
+          <button id="fen" title="Copy FEN">
+            <i data-lucide="copy"></i> FEN</button
+          ><button id="pgn" title="Copy PGN">
+            <i data-lucide="copy"></i> PGN
+          </button>
+        </div>
+      </section>
+      <aside>
+        <section class="analysis">
+          <div class="row">
+            <i data-lucide="cpu"></i><b>Stockfish 19</b
+            ><small id="depth">Starting…</small
+            ><button id="settings" title="Engine settings">
+              <i data-lucide="sliders-horizontal"></i>
+            </button>
+          </div>
+          <div class="hero">
+            <div id="score">–</div>
+            <div><b id="verdict">Evaluating</b><small id="best"></small></div>
+            <button id="deep" title="Search four plies deeper">
+              <i data-lucide="layers"></i>Deeper
+            </button>
+          </div>
+          <div id="lines"></div>
+        </section>
+        <section class="history">
+          <div class="row">
+            <i data-lucide="list"></i><b>Moves</b
+            ><button id="guide" title="Move ratings">
+              <i data-lucide="circle-help"></i>
+            </button>
+          </div>
+          <div id="feedback"></div>
+          <div id="moves"></div>
+          <nav>
+            <button id="first" title="First (Home)">
+              <i data-lucide="chevrons-left"></i></button
+            ><button id="prev" title="Previous (←)">
+              <i data-lucide="chevron-left"></i></button
+            ><button id="next" title="Next (→)">
+              <i data-lucide="chevron-right"></i></button
+            ><button id="last" title="Last (End)">
+              <i data-lucide="chevrons-right"></i>
+            </button>
+          </nav>
+        </section>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <form method="dialog">
+        <div class="row">
+          <b id="title"></b
+          ><button aria-label="Close"><i data-lucide="x"></i></button>
+        </div>
+      </form>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
