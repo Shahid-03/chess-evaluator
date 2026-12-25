@@ -97,7 +97,7 @@ let root,
 const board = Chessground($("board"), {
   animation: { duration: 150 },
   premovable: { enabled: false },
-  movable: { free: false, events: { after: play } },
+  movable: { free: false, events: { after: (from, to) => play(from, to) } },
 });
 const analyze = engine(
   () => {
@@ -270,11 +270,11 @@ function render() {
   $("deep").disabled = !!n.end || target >= 26;
   $("lines").innerHTML = (n.lines || [])
     .slice(0, count)
-    .map((l, i) =>
+    .map((l) =>
       n.end
         ? ""
         : '<button data-line="' +
-          i +
+          l.pv[0] +
           '"><b>' +
           score(l) +
           "</b><span>" +
@@ -373,9 +373,8 @@ function render() {
   }
 }
 $("lines").onclick = (e) => {
-  const i = e.target.closest("button")?.dataset.line;
-  if (i !== undefined) {
-    const u = current.lines[i].pv[0];
+  const u = e.target.closest("button")?.dataset.line;
+  if (u !== undefined) {
     play(u.slice(0, 2), u.slice(2, 4), u[4]);
   }
 };

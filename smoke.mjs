@@ -61,10 +61,16 @@ try {
   await page.click("#load");
   await page.fill("textarea", "7k/P7/8/8/8/8/8/7K w - - 0 1");
   await page.click("#submit");
-  await page.waitForFunction(() =>
-    document.querySelector("#best").textContent.includes("a8"),
-  );
-  await page.click("#lines button");
+  await page.locator("#board").scrollIntoViewIfNeeded();
+  const mobile = await page.locator("#board").boundingBox();
+  for (const rank of [1.5, 0.5]) {
+    await page.mouse.click(
+      mobile.x + mobile.width / 16,
+      mobile.y + (mobile.height * rank) / 8,
+    );
+  }
+  await page.click('[data-piece="q"]');
+  await page.waitForSelector("piece.white.queen");
   assert.match(await page.innerText("#moves"), /a8=/);
   assert.equal(await page.locator("piece.white.queen").count(), 1);
 } finally {
